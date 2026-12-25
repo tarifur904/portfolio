@@ -73,7 +73,7 @@
 #tr-systems details p{margin-top:5px;padding:10px 0;color:var(--secondary);border-top:1px solid var(--line)}
 #tr-systems .beliefs{background:var(--soft);margin-top:30px;padding:24px 27px;border-radius:3px}
 #tr-systems .beliefs h2{font-size:18px;margin-bottom:14px}
-#tr-systems .belief-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+#tr-systems .belief-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 32px}
 #tr-systems .belief-grid p{font-size:14px;color:#37554e;line-height:1.4}
 #tr-systems .belief-grid strong{display:block;color:#21433f;font-weight:700;margin-bottom:4px}
 #tr-systems .lab-band{background:var(--deep);color:#f1f7f8;padding:30px 0}
