@@ -59,8 +59,8 @@
       <div class="work-region"><div class="wrap"><section class="section" id="tr-selected">
         <div class="section-head work-head"><h2>Problems I've Solved</h2></div>
         <article class="work">
-          <div><h3>A single source of truth for business KPIs</h3><div class="skill-list" aria-label="Technologies and skills"><span>dbt</span><span>BigQuery</span><span>Airflow</span></div></div>
-          <div><p class="description">Built and owned a unified analytics dataset with 500M+ records, reconciling multiple sources and standardizing core metrics across products and markets.</p><details><summary >Engineering details</summary><p>Designed incremental models, validation and reconciliation logic. Partitioning and clustering reduced warehouse scans from approximately 188 GB to 13 GB (93%).</p>        <figure class="lineage lineage-in-case" aria-label="Illustrative analytics engineering data flow">
+          <div><h3>Why are different teams reporting different numbers?</h3><div class="skill-list" aria-label="Technologies and skills"><span>dbt</span><span>BigQuery</span><span>Airflow</span><span>Data Quality</span></div></div>
+          <div><p class="description">Built and owned a unified KPI dataset with 500M+ records, bringing multiple source systems, products, and markets under consistent business definitions.</p><details><summary>How I approached it</summary><p>Designed incremental dbt models around defined grains and stable identifiers. Standardized KPI definitions, added validation and reconciliation checks, and used testing to protect reporting accuracy. Partitioning and clustering reduced warehouse scans from approximately 188 GB to 13 GB (93%) for the optimized workload.</p>        <figure class="lineage lineage-in-case" aria-label="Illustrative analytics engineering data flow">
           <div class="lineage-head"><strong>From source to decision</strong><span>Select a node</span></div>
           <div class="graph">
             <div class="lane"><div class="lane-label">Source data</div><button class="node" type="button" data-stage="transactions" aria-pressed="false">Transactions</button><button class="node" type="button" data-stage="events" aria-pressed="false">Customer<br>events</button></div>
@@ -73,16 +73,20 @@
         </figure></details></div>
         </article>
         <article class="work">
-          <div><h3>Fixing data at the source</h3><div class="skill-list" aria-label="Technologies and skills"><span>Data Quality</span><span>Product Analytics</span></div></div>
-          <div><p class="description">Identified inconsistent registration tracking, helped Engineering standardize events, and restored confidence in funnel reporting.</p><details><summary >Engineering details</summary><p>Reconciled registration events against customer records, documented affected signup paths, validated fixes, and added alerting for recurring discrepancies.</p></details></div>
+          <div><h3>Why are we still building the same reports manually?</h3><div class="skill-list" aria-label="Technologies and skills"><span>SQL</span><span>Tableau</span><span>Reporting Automation</span></div></div>
+          <div><p class="description">Automated recurring BI reports and manual data preparation so business teams could spend less time producing reports and more time analyzing performance.</p><details><summary>How I approached it</summary><p>Built reusable SQL datasets, views, and stored procedures behind Tableau operational reports. Automated recurring updates and partnered with stakeholders to align the reports with their business requirements.</p></details></div>
         </article>
         <article class="work">
-          <div><h3>Making analytics self-service</h3><div class="skill-list" aria-label="Technologies and skills"><span>Sigma</span><span>Domo</span><span>SQL</span></div></div>
-          <div><p class="description">Helped migrate BI reporting toward a governed semantic layer with reusable definitions, making consistent metrics easier for stakeholders to explore.</p><details><summary >Engineering details</summary><p>Curated datasets and standard business logic for reporting and AI-assisted analysis; partnered with stakeholders across teams.</p></details></div>
+          <div><h3>Did the product change actually make things better?</h3><div class="skill-list" aria-label="Technologies and skills"><span>Product Analytics</span><span>SQL</span><span>KPI Analysis</span></div></div>
+          <div><p class="description">Evaluated changes to a customer rewards feature and promotional performance to help Product understand the impact on customer behavior and payouts.</p><details><summary>How I approached it</summary><p>Analyzed changes to cash rewards, investigated payout discrepancies, and compared observed behavior with the intended business rules. Used the findings to explain the implications for product performance and reporting.</p></details></div>
         </article>
         <article class="work">
-          <div><h3>AI as an engineering tool</h3><div class="skill-list" aria-label="Technologies and skills"><span>Claude Code</span><span>MCP</span><span>Python</span></div></div>
-          <div><p class="description">Created agentic workflows and reusable team skills that save me 10+ hours a week while keeping validation and human review in the process.</p><details><summary >Engineering details</summary><p>Shared engineering conventions and business context through reusable skills, and mentored five engineers while owning the team's delivery roadmap.</p></details></div>
+          <div><h3>How do we make self-service analytics trustworthy?</h3><div class="skill-list" aria-label="Technologies and skills"><span>Domo</span><span>Sigma</span><span>Semantic Layer</span><span>AI</span></div></div>
+          <div><p class="description">Helped move reporting from Domo toward Sigma, building a governed semantic layer so stakeholders could explore consistent metrics without reinventing business logic.</p><details><summary>How I approached it</summary><p>Curated reusable datasets and standardized KPI definitions for self-service reporting. Built Sigma AI agents grounded in governed data and retained human validation for analytical outputs.</p></details></div>
+        </article>
+        <article class="work">
+          <div><h3>How can we help engineers deliver faster?</h3><div class="skill-list" aria-label="Technologies and skills"><span>Claude Code</span><span>MCP</span><span>Python</span><span>Mentorship</span></div></div>
+          <div><p class="description">Created reusable AI-assisted engineering workflows that save me 10+ hours a week while keeping review and validation part of the development process.</p><details><summary>How I approached it</summary><p>Shared reusable skills containing engineering conventions and business context. Mentored five engineers while owning the team delivery roadmap, helping make the workflows accessible without treating generated output as authoritative.</p></details></div>
         </article>
         <aside class="beliefs" aria-label="Engineering approach">
           <h2>How I approach the work</h2>
