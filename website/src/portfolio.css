@@ -999,3 +999,13 @@ html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c
   #tr-systems .hatch-stage[data-hatched="true"] .shard:not(.s5){opacity:1;transform:translate(var(--x),var(--y)) rotate(var(--r))}
   #tr-systems .peek{transition:none}
 }
+
+/* Retail Lab pictures: hover previews in the big tile, clicks open the live dashboard */
+#tr-systems .lab-shot-main{position:relative;display:block}
+#tr-systems .lab-shot-main::after{content:'Open in the dashboard \2197';position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:#14243ae6;color:#ffffff;font:700 12px/1 'Source Sans 3',system-ui,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
+#tr-systems .lab-shot-main:hover::after,#tr-systems .lab-shot-main:focus-visible::after{opacity:1;transform:none}
+#tr-systems .lab-shot-main img.swap{animation:tr-shot-swap .22s ease-out}
+@keyframes tr-shot-swap{from{opacity:.35}to{opacity:1}}
+#tr-systems .lab-shot-thumb{display:block;border-radius:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
+#tr-systems .lab-shot-thumb.is-active,#tr-systems .lab-shot-thumb:focus-visible{outline-color:#e7c17d}
+@media(prefers-reduced-motion:reduce){#tr-systems .lab-shot-main img.swap{animation:none}#tr-systems .lab-shot-main::after{transition:none}}

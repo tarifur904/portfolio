@@ -925,3 +925,35 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
     stacked.addEventListener('change', draw);
   });
 })();
+
+/* Retail Lab pictures: hovering a thumbnail previews it in the big tile, and every click opens
+   that page of the live dashboard. Leaving the pictures puts the summary back. */
+(() => {
+  const shots = document.querySelector<HTMLElement>('#tr-systems .lab-detail-shots');
+  const main = shots?.querySelector<HTMLAnchorElement>('.lab-shot-main');
+  const mainImg = main?.querySelector('img');
+  if (!shots || !main || !mainImg) return;
+  const tile: HTMLAnchorElement = main, picture: HTMLImageElement = mainImg;
+  const thumbs = [...shots.querySelectorAll<HTMLAnchorElement>('.lab-shot-thumb')];
+  const home = { href: tile.href, src: picture.getAttribute('src') ?? '', alt: picture.alt, label: tile.getAttribute('aria-label') ?? '' };
+
+  function show(href: string, src: string, alt: string, label: string, active: HTMLAnchorElement | null) {
+    thumbs.forEach(t => t.classList.toggle('is-active', t === active));
+    if (picture.getAttribute('src') === src) return;
+    tile.href = href;
+    tile.setAttribute('aria-label', label);
+    picture.src = src;
+    picture.alt = alt;
+    picture.classList.remove('swap');
+    void picture.offsetWidth;          // restart the fade
+    picture.classList.add('swap');
+  }
+  thumbs.forEach(thumb => {
+    const img = thumb.querySelector('img');
+    if (!img) return;
+    const preview = () => show(thumb.href, img.getAttribute('src') ?? '', img.alt, thumb.getAttribute('aria-label') ?? '', thumb);
+    thumb.addEventListener('mouseenter', preview);
+    thumb.addEventListener('focus', preview);
+  });
+  shots.addEventListener('mouseleave', () => show(home.href, home.src, home.alt, home.label, null));
+})();
