@@ -571,76 +571,12 @@ html[data-theme="dark"] #tr-systems .tools-row .bi-stack li{background:#4d402e;b
 #tr-systems .copy-email{border:0;border-left:1px solid var(--link-underline);background:transparent;color:var(--ink);font:700 13px 'Source Sans 3',sans-serif;padding:9px 12px;cursor:pointer}
 #tr-systems .copy-email:hover{background:var(--mist)}
 #tr-connect .connect-actions{grid-template-columns:1fr 1fr}
-
-#tr-systems .dag{grid-column:1/-1;margin:8px 0 0;background:#14243a;color:#eaf1fa;border-radius:12px;padding:20px 20px 16px;display:grid;gap:14px;min-width:0;
-  --c-source:#8aa4c4;--c-staging:#6cc3b5;--c-intermediate:#8fb8ff;--c-mart:#e7c17d;--c-metric:#d6a8f2;--c-exposure:#ffffff}
-html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c4664}
-#tr-systems .dag-head{display:flex;flex-wrap:wrap;gap:12px 20px;justify-content:space-between;align-items:flex-end}
-#tr-systems .dag-head h4{font:800 19px/1.2 'Manrope','Segoe UI',sans-serif;letter-spacing:-.02em;margin:0 0 4px;color:#fff}
-#tr-systems .dag-head p{margin:0;font-size:13.5px;color:#b9c8dc}
-#tr-systems .dag-run{display:inline-flex;gap:8px;align-items:center;font:700 13px 'JetBrains Mono',ui-monospace,monospace;background:#e7c17d;color:#14243a;border:0;border-radius:6px;padding:9px 14px;cursor:pointer}
-#tr-systems .dag-run:hover{background:#f3d99f}
-#tr-systems .dag-run:disabled{opacity:.65;cursor:progress}
-#tr-systems .dag-scroll{overflow-x:auto;padding:8px 4px 8px;margin:0 -4px}
-#tr-systems .dag-inner{position:relative;min-width:980px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:auto 1fr;column-gap:26px;row-gap:10px}
-#tr-systems .dag-edges{position:absolute;left:0;top:0;pointer-events:none;overflow:visible;z-index:0}
-#tr-systems .dag-edges path{fill:none;stroke:rgba(170,198,234,.2);stroke-width:1.2;transition:stroke .25s}
-#tr-systems .dag-edges path.lit{stroke:rgba(231,193,125,.85);stroke-width:1.7}
-#tr-systems .dag-edges path.flow{stroke:#7fe0b0;stroke-width:1.8;stroke-dasharray:5 7;animation:dag-flow .6s linear infinite}
-@keyframes dag-flow{to{stroke-dashoffset:-24}}
-#tr-systems .dag-h{font:700 11px/1.2 'Source Sans 3',sans-serif;letter-spacing:.09em;text-transform:uppercase;color:#93a8c4;position:relative;z-index:1}
-#tr-systems .dag-col{display:flex;flex-direction:column;justify-content:space-evenly;gap:12px;min-width:0;position:relative;z-index:1}
-#tr-systems .dag-node{position:relative;display:grid;gap:3px;text-align:left;width:100%;padding:8px 10px 8px 14px;border-radius:7px;background:#1d3350;border:1px solid #3a5577;color:#eaf1fa;cursor:pointer;transition:opacity .25s,border-color .25s,background .25s,box-shadow .25s}
-#tr-systems .dag-node::before{content:"";position:absolute;left:0;top:7px;bottom:7px;width:3px;border-radius:0 3px 3px 0;background:var(--lc)}
-#tr-systems .dag-node[data-layer="source"]{--lc:var(--c-source)}
-#tr-systems .dag-node[data-layer="staging"]{--lc:var(--c-staging)}
-#tr-systems .dag-node[data-layer="intermediate"]{--lc:var(--c-intermediate)}
-#tr-systems .dag-node[data-layer="mart"]{--lc:var(--c-mart)}
-#tr-systems .dag-node[data-layer="metric"]{--lc:var(--c-metric)}
-#tr-systems .dag-node[data-layer="exposure"]{--lc:var(--c-exposure);background:#24405f}
-#tr-systems .dag-node .nm{font:600 12px/1.25 'JetBrains Mono',ui-monospace,monospace;overflow-wrap:anywhere}
-#tr-systems .dag-node[data-layer="exposure"] .nm{font:800 13px/1.25 'Manrope','Segoe UI',sans-serif}
-#tr-systems .dag-node .mt{font-size:11.5px;color:#9fb3cc;line-height:1.2}
-#tr-systems .dag-node:hover{border-color:#7f9cc0}
-#tr-systems .dag-node.dim{opacity:.36}
-#tr-systems .dag-node.lit{border-color:#56769c}
-#tr-systems .dag-node[aria-pressed="true"]{border-color:#e7c17d;background:#2a4567;box-shadow:0 0 0 3px #e7c17d33}
-#tr-systems .dag-node.running{animation:dag-pulse .45s ease-in-out infinite alternate;opacity:1}
-@keyframes dag-pulse{to{box-shadow:0 0 0 4px #7fe0b055;border-color:#7fe0b0}}
-#tr-systems .dag-node.done::after{content:"✓";position:absolute;top:-7px;right:-7px;width:18px;height:18px;border-radius:50%;background:#2f9e6a;color:#fff;font:700 11px/18px 'Source Sans 3',sans-serif;text-align:center;box-shadow:0 0 0 2px #14243a}
-#tr-systems .dag-node:focus-visible,#tr-systems .dag-run:focus-visible{outline:3px solid #8fc3ff;outline-offset:2px}
-#tr-systems .dag-detail{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr) minmax(0,1fr);gap:14px 28px;border-top:1px solid #34506f;padding-top:14px}
-#tr-systems .dag-detail .k{font:700 11px/1.2 'Source Sans 3',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#93a8c4;margin-bottom:5px}
-#tr-systems .dag-detail .k.sp{margin-top:10px}
-#tr-systems .dag-name{font:600 15px/1.3 'JetBrains Mono',ui-monospace,monospace;color:#fff;overflow-wrap:anywhere}
-#tr-systems .dag-chip{display:inline-block;margin:6px 0 8px;padding:2px 8px;border-radius:4px;font-size:11.5px;font-weight:700;color:#14243a;background:#8aa4c4}
-#tr-systems .dag-chip[data-layer="staging"]{background:#6cc3b5}
-#tr-systems .dag-chip[data-layer="intermediate"]{background:#8fb8ff}
-#tr-systems .dag-chip[data-layer="mart"]{background:#e7c17d}
-#tr-systems .dag-chip[data-layer="metric"]{background:#d6a8f2}
-#tr-systems .dag-chip[data-layer="exposure"]{background:#ffffff}
-#tr-systems .dag-detail p{margin:0;font-size:14px;color:#d5e1f0;line-height:1.45;padding:0;border:0}
-#tr-systems .dag-detail ul{margin:0;padding-left:18px;display:grid;gap:4px;font:500 12.5px/1.35 'JetBrains Mono',ui-monospace,monospace;color:#d5e1f0}
-#tr-systems .dag-detail li::marker{content:"✓  ";color:#7fe0b0}
-#tr-systems .dag-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;font-size:12px;color:#93a8c4}
-#tr-systems .dag-status{font:600 12.5px 'JetBrains Mono',ui-monospace,monospace;color:#9fe3bf}
-@media(max-width:760px){#tr-systems .dag{padding:16px 14px 14px}#tr-systems .dag-detail{grid-template-columns:1fr}}
-@media(prefers-reduced-motion:reduce){#tr-systems .dag-edges path.flow,#tr-systems .dag-node.running{animation:none}}
+@media(max-width:760px){}
+@media(prefers-reduced-motion:reduce){}
 
 /* mobile fixes */
 #tr-systems .av-short{display:none}
-#tr-systems .dag-detail ul{list-style:none;padding-left:0}
-#tr-systems .dag-detail li{position:relative;padding-left:20px}
-#tr-systems .dag-detail li::before{content:"✓";position:absolute;left:0;color:#7fe0b0;font-weight:700}
 @media(max-width:760px){
-  #tr-systems .dag-scroll{overflow:visible;padding:4px 0;margin:0}
-  #tr-systems .dag-inner{min-width:0;grid-template-columns:1fr;grid-template-rows:none;row-gap:8px}
-  #tr-systems .dag-col{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px;margin-bottom:26px}
-  #tr-systems .dag-col:last-of-type{margin-bottom:4px}
-  #tr-systems .dag-col .dag-node{width:calc(50% - 5px)}
-  #tr-systems .dag-col[data-layer="exposure"] .dag-node,#tr-systems .dag-col[data-layer="metric"] .dag-node{width:calc(50% - 5px)}
-  #tr-systems .dag-h{text-align:center}
-  #tr-systems .dag-node .nm{overflow-wrap:normal;font-size:11.5px}
 }
 @media(max-width:690px){
   #tr-systems .av-long{display:none}
@@ -651,25 +587,12 @@ html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c
   #tr-systems .email-chip .email-text{flex:1;min-width:0;overflow-wrap:anywhere}
 }
 
-/* lineage behind a toggle */
-#tr-systems .dag-wrap{grid-column:1/-1;margin-top:0}
-#tr-systems .dag-wrap > summary{font-size:15px}
-#tr-systems .dag-wrap[open] > summary{margin-bottom:10px}
-#tr-systems .dag p{padding:0;border:0}
-#tr-systems .dag-head h4{font-size:17px}
-
 /* smoothness */
 #tr-systems summary:after{transition:transform .3s cubic-bezier(.2,.7,.2,1),margin-top .3s cubic-bezier(.2,.7,.2,1)}
-#tr-systems .dag-wrap[open] > summary{margin-bottom:0}
-#tr-systems .dag-wrap > .dag{margin-top:10px}
 /* 5. Plain overlay instead of a blur: cheaper on phones */
 #tr-connect::backdrop{background:#081221c2;backdrop-filter:none}
-/* 4. Check marks pop in */
-#tr-systems .dag-node.done::after{animation:dag-check .35s cubic-bezier(.2,.9,.3,1.4) both}
-@keyframes dag-check{from{transform:scale(0)}to{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){
   #tr-systems summary:after{transition:none}
-  #tr-systems .dag-node.done::after{animation:none}
 }
 
 /* longer headline fits on three lines on desktop */
@@ -692,7 +615,6 @@ html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c
 #tr-systems .result{display:grid;gap:4px}
 /* "See it in action" lines up with the case text on desktop, not under the tags */
 @media(min-width:691px){
-  #tr-systems .dag-wrap > summary{margin-left:calc((100% - 26px) * .3522 + 26px)}
 }
 /* Short "Open to" pill wherever the long one would wrap */
 @media(max-width:900px){
@@ -706,7 +628,7 @@ html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c
   #tr-systems footer .footer-links a{padding:8px 0}
 }
 
-@media(min-width:691px){#tr-systems .dag-wrap{margin-top:-14px}}
+@media(min-width:691px){}
 @media(max-width:690px){#tr-systems nav a.nav-talk{padding:8px 0}}
 
 /* Analytics Lab project with screenshots */
@@ -1002,10 +924,42 @@ html[data-theme="dark"] #tr-systems .dag{background:#162a42;border:1px solid #2c
 
 /* Retail Lab pictures: hover previews in the big tile, clicks open the live dashboard */
 #tr-systems .lab-shot-main{position:relative;display:block}
-#tr-systems .lab-shot-main::after{content:'Open in the dashboard \2197';position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:#14243ae6;color:#ffffff;font:700 12px/1 'Source Sans 3',system-ui,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
+#tr-systems .lab-shot-main::after{content:'Open dashboard \2197';position:absolute;right:10px;bottom:10px;padding:6px 11px;border-radius:999px;background:#14243ae6;color:#ffffff;font:700 12px/1 'Source Sans 3',system-ui,sans-serif;opacity:0;transform:translateY(4px);transition:opacity .18s,transform .18s;pointer-events:none}
 #tr-systems .lab-shot-main:hover::after,#tr-systems .lab-shot-main:focus-visible::after{opacity:1;transform:none}
 #tr-systems .lab-shot-main img.swap{animation:tr-shot-swap .22s ease-out}
 @keyframes tr-shot-swap{from{opacity:.35}to{opacity:1}}
 #tr-systems .lab-shot-thumb{display:block;border-radius:6px;outline:2px solid transparent;outline-offset:2px;transition:outline-color .15s}
 #tr-systems .lab-shot-thumb.is-active,#tr-systems .lab-shot-thumb:focus-visible{outline-color:#e7c17d}
 @media(prefers-reduced-motion:reduce){#tr-systems .lab-shot-main img.swap{animation:none}#tr-systems .lab-shot-main::after{transition:none}}
+
+/* Contact: the copy button keeps one width so nothing next to it moves */
+#tr-systems .copy-email{min-width:78px;text-align:center}
+
+/* dbt key: one sentence in dbt's own terms */
+#tr-systems .lab-flow-legend span{display:inline;line-height:1.6}
+#tr-systems .lab-flow-legend code{font:600 11.5px/1.4 'JetBrains Mono',ui-monospace,monospace;color:#e6eef8;background:#ffffff12;padding:1px 5px;border-radius:3px}
+
+/* Touch screens: no hover, so the "Open dashboard" label is always shown on the big tile */
+@media (hover: none){#tr-systems .lab-shot-main::after{opacity:1;transform:none}}
+
+/* Name with role and location underneath, in the top bar */
+#tr-systems .brand{display:inline-flex;flex-direction:column;gap:3px;line-height:1.15;text-decoration:none}
+#tr-systems .brand-sub{display:flex;align-items:center;gap:8px;font:600 13px/1.2 'Source Sans 3',system-ui,sans-serif;letter-spacing:0;white-space:nowrap}
+#tr-systems .brand-sub .role{font:inherit;color:#ffffff}
+#tr-systems .brand-sub .location{color:#c5d3e5;padding-left:8px;border-left:1px solid #ffffff40}
+
+
+/* Let's talk: text on top, then LinkedIn, email and GitHub in one row, all the same height */
+#tr-systems .talk{grid-template-columns:1fr;gap:22px}
+#tr-systems .talk-actions{display:flex;flex-wrap:wrap;gap:12px;align-items:stretch}
+#tr-systems .talk-actions > *{box-sizing:border-box;min-height:46px;margin:0}
+#tr-systems .talk-actions .primary{display:inline-flex;align-items:center;justify-content:center;padding:0 20px}
+#tr-systems .email-chip{display:inline-flex;align-items:stretch}
+#tr-systems .email-chip .email-text{display:flex;align-items:center;padding:0 14px}
+#tr-systems .email-chip .copy-email{display:flex;align-items:center;justify-content:center;padding:0 14px}
+#tr-systems .talk-github{display:inline-flex;align-items:center;justify-content:center;padding:0 20px;border:1px solid var(--link-underline);border-radius:5px;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
+#tr-systems .talk-github:hover{background:var(--mist)}
+@media(max-width:690px){
+  #tr-systems .talk-actions{display:grid;grid-template-columns:1fr}
+  #tr-systems .email-chip{display:flex}
+}

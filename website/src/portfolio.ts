@@ -26,27 +26,6 @@ themeButton.addEventListener('click', () => {
   applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark', true);
 });
 
-const lineageNotes: Record<string, readonly [string, string]> = {
-  transactions: ['Transactional systems', 'Reconcile orders, payments and operational data across sources.'],
-  events: ['Customer events', 'Establish reliable tracking for meaningful product and funnel analysis.'],
-  models: ['Analytics modeling', 'Turn fragmented source tables into reusable, documented models.'],
-  quality: ['Data quality', 'Validate model outputs and reconcile data before it reaches reporting.'],
-  metrics: ['Consistent definitions', 'Publish governed, reusable business metrics instead of duplicating logic.'],
-  decisions: ['Stakeholder partnership', 'Help Product, Finance and Operations make decisions with confidence.'],
-};
-const stages = [...document.querySelectorAll<HTMLButtonElement>('button[data-stage]')];
-const stageTitle = byId('tr-stage-title');
-const stageCopy = byId('tr-stage-copy');
-stages.forEach(button => {
-  button.addEventListener('click', () => {
-    const note = lineageNotes[button.dataset.stage ?? ''];
-    if (!note) return;
-    stages.forEach(stage => stage.setAttribute('aria-pressed', String(stage === button)));
-    stageTitle.textContent = note[0];
-    stageCopy.textContent = note[1];
-  });
-});
-
 /* ===== The egg: tap it (or anywhere in the hero) five times to hatch the chick ===== */
 const mascot = byId<HTMLButtonElement>('tr-mascot-trigger');
 const hatch = byId('tr-hatch-stage');
@@ -64,7 +43,7 @@ const jokes = [
   'Automate the reporting|Scheduled, tested datasets instead of manual weekly prep.',
   'Speed up the team with AI|Reusable Claude Code and MCP workflows, with human review built in.',
   'Lead the roadmap|Prioritize, coordinate delivery and mentor engineers through code review.',
-  'Hire me for this|Open to Senior Analytics Engineering and analytics-focused data roles.',
+  'Hire me for this|Open to data roles, from BI to engineering.',
 ];
 const note = byId('tr-note');
 const replay = byId<HTMLButtonElement>('egg-replay');
@@ -223,16 +202,35 @@ replay.addEventListener('click', () => {
   mascot.focus({ preventScroll: true });
 });
 
-/* ===== "You hatched it" popup on the fifth tap ===== */
+/* ===== The popup: after the 5th tap, again after the 15th and 30th, each time with a new line ===== */
+const POPUPS = [
+  { at: 5, title: 'You hatched it.', text: 'Either you’re procrastinating, or we should probably connect.', foot: 'Or keep tapping to see what else I do.' },
+  { at: 15, title: 'Still tapping?', text: 'That’s the persistence I bring to a broken pipeline. Let’s put it to work.', foot: 'Or keep going. The chick has more moves.' },
+  { at: 30, title: 'Okay, you win.', text: 'Thirty taps. The chick needs a nap, and we should definitely talk.', foot: 'That was the last popup. Promise.' },
+];
 const connectDialog = document.getElementById('tr-connect') as HTMLDialogElement | null;
 if (connectDialog) {
   const dialog = connectDialog;
+  const title = dialog.querySelector('#tr-connect-title');
+  const text = dialog.querySelector('.connect-text');
+  const foot = dialog.querySelector('.connect-foot');
+  let openedAt = 0;
   mascot.addEventListener('click', () => {
-    if (clicks !== 5 || dialog.open) return;
-    window.setTimeout(() => { if (!dialog.open) dialog.showModal(); }, motion.matches ? 0 : 350);
+    const popup = POPUPS.find(p => p.at === clicks);
+    if (!popup || dialog.open) return;
+    window.setTimeout(() => {
+      if (dialog.open) return;
+      if (title) title.textContent = popup.title;
+      if (text) text.textContent = popup.text;
+      if (foot) foot.textContent = popup.foot;
+      dialog.showModal();
+      openedAt = performance.now();
+    }, motion.matches ? 0 : 350);
   });
   dialog.addEventListener('click', event => {
     const target = event.target as Element;
+    // A click on the dimmed page closes it, but not in the first moments: a fast tapper shouldn't dismiss it unseen.
+    if (target === dialog && performance.now() - openedAt < 700) return;
     if (target === dialog || target.closest('[data-close]')) dialog.close();
   });
 }
@@ -535,129 +533,6 @@ document.querySelectorAll<HTMLButtonElement>('#tr-systems .copy-email').forEach(
   });
 });
 
-/* ===== Finance lineage: select a model to trace it, press Run to watch a build ===== */
-type DagNode = {
-  id: string; label: string; layer: string; layerLabel: string; desc: string;
-  grain: string; mat: string; deps: string[]; tests: string[];
-};
-type DagData = { layers: { id: string; label: string }[]; nodes: DagNode[] };
-
-function walkGraph(id: string, next: (id: string) => string[], seen = new Set<string>()): Set<string> {
-  for (const k of next(id)) if (!seen.has(k)) { seen.add(k); walkGraph(k, next, seen); }
-  return seen;
-}
-
-(() => {
-  const figEl = document.getElementById('dag');
-  const dataEl = document.getElementById('dag-data');
-  if (!figEl || !dataEl) return;
-  const fig: HTMLElement = figEl;
-  const data = JSON.parse(dataEl.textContent ?? '') as DagData;
-  const info = new Map(data.nodes.map(n => [n.id, n]));
-  const kids = new Map<string, string[]>(data.nodes.map(n => [n.id, []]));
-  data.nodes.forEach(n => n.deps.forEach(dep => kids.get(dep)?.push(n.id)));
-  const inner = must(fig.querySelector<HTMLElement>('.dag-inner'), '.dag-inner');
-  const svg = must(fig.querySelector<SVGSVGElement>('.dag-edges'), '.dag-edges');
-  const runBtn = byId<HTMLButtonElement>('dag-run');
-  const status = byId('dag-status');
-  const els = new Map([...fig.querySelectorAll<HTMLElement>('.dag-node')].map(b => [b.dataset.id ?? '', b]));
-  const nodeEl = (id: string) => must(els.get(id), id);
-  const field = (name: string) => must(fig.querySelector<HTMLElement>('[data-f="' + name + '"]'), name);
-  const testCount = data.nodes.reduce((sum, n) => sum + n.tests.length, 0);
-  const stacked = window.matchMedia('(max-width: 760px)');
-  stacked.addEventListener('change', () => drawEdges());
-  let edges: SVGPathElement[] = [], selected = 'finance_pnl', running = false, played = false;
-
-  function drawEdges() {
-    const box = inner.getBoundingClientRect();
-    svg.setAttribute('width', String(box.width));
-    svg.setAttribute('height', String(box.height));
-    svg.setAttribute('viewBox', '0 0 ' + box.width + ' ' + box.height);
-    svg.replaceChildren();
-    edges = [];
-    for (const n of data.nodes) for (const dep of n.deps) {
-      const a = nodeEl(dep).getBoundingClientRect(), b = nodeEl(n.id).getBoundingClientRect();
-      const p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      if (stacked.matches) {
-        const x1 = a.left + a.width / 2 - box.left, y1 = a.bottom - box.top;
-        const x2 = b.left + b.width / 2 - box.left, y2 = b.top - box.top;
-        const dy = Math.max(16, (y2 - y1) / 2);
-        p.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + x1 + ',' + (y1 + dy) + ' ' + x2 + ',' + (y2 - dy) + ' ' + x2 + ',' + y2);
-      } else {
-        const x1 = a.right - box.left, y1 = a.top + a.height / 2 - box.top;
-        const x2 = b.left - box.left, y2 = b.top + b.height / 2 - box.top;
-        const dx = Math.max(18, (x2 - x1) / 2);
-        p.setAttribute('d', 'M' + x1 + ',' + y1 + ' C' + (x1 + dx) + ',' + y1 + ' ' + (x2 - dx) + ',' + y2 + ' ' + x2 + ',' + y2);
-      }
-      p.dataset.from = dep; p.dataset.to = n.id;
-      svg.append(p); edges.push(p);
-    }
-    paint();
-  }
-  function paint() {
-    const up = walkGraph(selected, id => info.get(id)?.deps ?? []);
-    const down = walkGraph(selected, id => kids.get(id) ?? []);
-    const lit = new Set([selected, ...up, ...down]);
-    els.forEach((b, id) => {
-      b.classList.toggle('lit', lit.has(id));
-      b.classList.toggle('dim', !lit.has(id));
-      b.setAttribute('aria-pressed', String(id === selected));
-    });
-    edges.forEach(p => p.classList.toggle('lit', lit.has(p.dataset.from ?? '') && lit.has(p.dataset.to ?? '')));
-    const n = info.get(selected);
-    if (!n) return;
-    field('name').textContent = n.label;
-    field('layer').textContent = n.layerLabel;
-    field('layer').dataset.layer = n.layer;
-    field('desc').textContent = n.desc;
-    field('grain').textContent = n.grain;
-    field('mat').textContent = n.mat;
-    field('up').textContent = String(up.size);
-    field('down').textContent = String(down.size);
-    field('tests').replaceChildren(...n.tests.map(t => { const li = document.createElement('li'); li.textContent = t; return li; }));
-  }
-  els.forEach((b, id) => b.addEventListener('click', () => { selected = id; paint(); }));
-
-  function run() {
-    if (running) return;
-    running = true; played = true; runBtn.disabled = true;
-    els.forEach(b => b.classList.remove('done', 'running'));
-    edges.forEach(p => p.classList.remove('flow'));
-    const quick = motion.matches;
-    const layerGap = quick ? 0 : 520, nodeGap = quick ? 0 : 110, buildTime = quick ? 0 : 430;
-    let built = 0, finishAt = 0;
-    status.textContent = 'Running dbt build…';
-    data.layers.forEach((layer, i) => {
-      const members = data.nodes.filter(n => n.layer === layer.id);
-      window.setTimeout(() => { status.textContent = 'Building ' + layer.label.toLowerCase() + '…'; }, i * layerGap);
-      members.forEach((n, k) => {
-        const startAt = i * layerGap + k * nodeGap, endAt = startAt + buildTime;
-        finishAt = Math.max(finishAt, endAt);
-        window.setTimeout(() => {
-          nodeEl(n.id).classList.add('running');
-          edges.forEach(p => { if (p.dataset.to === n.id) p.classList.add('flow'); });
-        }, startAt);
-        window.setTimeout(() => {
-          const b = nodeEl(n.id);
-          b.classList.remove('running'); b.classList.add('done');
-          edges.forEach(p => { if (p.dataset.to === n.id) p.classList.remove('flow'); });
-          built++;
-        }, endAt);
-      });
-    });
-    window.setTimeout(() => {
-      running = false; runBtn.disabled = false;
-      status.textContent = 'Done. ' + built + ' nodes built, ' + testCount + ' tests and checks passed, 0 failed.';
-    }, finishAt + 40);
-  }
-  runBtn.addEventListener('click', run);
-  new ResizeObserver(drawEdges).observe(inner);
-  new IntersectionObserver((entries, obs) => {
-    if (entries[0].isIntersecting && !played) { obs.disconnect(); window.setTimeout(run, 400); }
-  }, { threshold: 0.15 }).observe(fig);
-  drawEdges();
-})();
-
 /* Toggles unfold and fold instead of snapping. */
 type AnimatedDetails = HTMLDetailsElement & { _anim?: Animation | null; _closing?: boolean };
 const EASE = 'cubic-bezier(.2,.7,.2,1)';
@@ -697,44 +572,9 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
     const det = summary.parentElement as AnimatedDetails;
     const opening = !det.open || Boolean(det._closing);
     det._closing = !opening;
-    setOpen(det, opening, () => {
-      det._closing = false;
-      if (opening && det.classList.contains('dag-wrap')) {
-        const r = det.getBoundingClientRect();
-        if (r.top > window.innerHeight * 0.45) window.scrollTo({ top: window.scrollY + r.top - 72, behavior: motion.matches ? 'auto' : 'smooth' });
-      }
-    });
+    setOpen(det, opening, () => { det._closing = false; });
   });
 });
-
-/* Clicking anywhere outside the lineage closes it, without making the page jump. */
-(() => {
-  const found = document.querySelector<HTMLDetailsElement>('#tr-systems .dag-wrap');
-  if (!found) return;
-  const wrap: AnimatedDetails = found;
-  const root = document.documentElement;
-  root.style.overflowAnchor = 'none';
-  document.addEventListener('click', e => {
-    if (!wrap.open || wrap._closing || wrap.contains(e.target as Node)) return;
-    const anchor = e.target instanceof Element ? e.target : document.body;
-    const before = anchor.getBoundingClientRect().top;
-    if (before < wrap.getBoundingClientRect().top) {
-      // The click is above the diagram, so nothing the visitor is looking at moves: fold it smoothly.
-      wrap._closing = true;
-      setOpen(wrap, false, () => { wrap._closing = false; });
-      return;
-    }
-    // The click is below the diagram: close at once and hold the clicked spot still.
-    if (wrap._anim) { wrap._anim.cancel(); wrap._anim = null; }
-    wrap.open = false;
-    const shift = anchor.getBoundingClientRect().top - before;
-    if (Math.abs(shift) > 1) {
-      root.style.scrollBehavior = 'auto';
-      window.scrollTo(0, window.scrollY + shift);
-      root.style.scrollBehavior = '';
-    }
-  });
-})();
 
 /* Analytics Lab: one project open at a time, moved by ONE animation.
    The closing project, the opening project and the page scroll all follow the same clock and easing,
@@ -853,6 +693,11 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
   });
 })();
 
+function walkGraph(id: string, next: (id: string) => string[], seen = new Set<string>()): Set<string> {
+  for (const k of next(id)) if (!seen.has(k)) { seen.add(k); walkGraph(k, next, seen); }
+  return seen;
+}
+
 /* dbt flow: draw the lineage lines and trace a table's lineage on hover or tap. */
 (() => {
   const NS = 'http://www.w3.org/2000/svg';
@@ -926,8 +771,9 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
   });
 })();
 
-/* Retail Lab pictures: hovering a thumbnail previews it in the big tile, and every click opens
-   that page of the live dashboard. Leaving the pictures puts the summary back. */
+/* Retail Lab pictures: hovering a thumbnail (or tapping it on a touch screen) previews it in the big tile;
+   clicking the big tile, or a thumbnail with a mouse, opens that page of the live dashboard.
+   Moving the mouse away puts the summary back. */
 (() => {
   const shots = document.querySelector<HTMLElement>('#tr-systems .lab-detail-shots');
   const main = shots?.querySelector<HTMLAnchorElement>('.lab-shot-main');
@@ -935,6 +781,7 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
   if (!shots || !main || !mainImg) return;
   const tile: HTMLAnchorElement = main, picture: HTMLImageElement = mainImg;
   const thumbs = [...shots.querySelectorAll<HTMLAnchorElement>('.lab-shot-thumb')];
+  const canHover = window.matchMedia('(hover: hover)');
   const home = { href: tile.href, src: picture.getAttribute('src') ?? '', alt: picture.alt, label: tile.getAttribute('aria-label') ?? '' };
 
   function show(href: string, src: string, alt: string, label: string, active: HTMLAnchorElement | null) {
@@ -952,8 +799,15 @@ document.querySelectorAll<HTMLElement>('#tr-systems details:not(.lab-item) > sum
     const img = thumb.querySelector('img');
     if (!img) return;
     const preview = () => show(thumb.href, img.getAttribute('src') ?? '', img.alt, thumb.getAttribute('aria-label') ?? '', thumb);
-    thumb.addEventListener('mouseenter', preview);
+    // Only a real mouse previews on hover: on phones a hover handler can swallow the first tap.
+    thumb.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') preview(); });
     thumb.addEventListener('focus', preview);
+    // Touch screens can't hover: the first tap previews, and the big tile (or a second tap) opens the page.
+    thumb.addEventListener('click', e => {
+      if (canHover.matches || thumb.classList.contains('is-active')) return;
+      e.preventDefault();
+      preview();
+    });
   });
-  shots.addEventListener('mouseleave', () => show(home.href, home.src, home.alt, home.label, null));
+  shots.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(home.href, home.src, home.alt, home.label, null); });
 })();
