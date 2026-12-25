@@ -110,21 +110,9 @@
 @media(max-width:360px){#tr-systems .lineage{padding:13px 10px}#tr-systems .graph{grid-template-columns:1fr 8px 1.1fr 8px 1fr}#tr-systems .node{padding:4px;font-size:11px}#tr-systems button.node{font-size:11px}#tr-systems .lineage-head{gap:6px}#tr-systems .lineage-head span{font-size:11px}#tr-systems .company{font-size:14px}#tr-systems nav{gap:11px}}
 @media(prefers-reduced-motion:reduce){#tr-systems *{transition:none!important}}
 #tr-systems .mascot-scene{min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;padding:0;position:relative;isolation:isolate}
-#tr-systems .mascot-dialogue{position:relative;z-index:1;align-self:flex-start;margin-left:6%;max-width:89%;width:max-content;min-height:88px;background:#fff;border:1px solid #b7cccf;border-radius:13px 13px 13px 3px;padding:13px 16px;box-shadow:0 5px 18px #173d500b;font-size:15px;line-height:1.35;color:var(--ink)}
-#tr-systems .mascot-dialogue:after{content:"";position:absolute;bottom:-7px;right:24%;width:12px;height:12px;background:#fff;border-right:1px solid #b7cccf;border-bottom:1px solid #b7cccf;transform:rotate(45deg)}
-#tr-systems .mascot-dialogue p{max-width:30ch}
-#tr-systems .mascot-dialogue .connect-link{display:inline-block;color:#245c79;font-weight:700;margin-top:8px;text-decoration:underline;text-underline-offset:3px}
-#tr-systems .mascot-dialogue .connect-link[hidden]{display:none}
 #tr-systems .mascot-button{background:none;border:0;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--secondary);width:min(95%,245px);position:relative;font-size:12px;font-weight:600;border-radius:12px}
 #tr-systems .mascot-button img{display:block;width:100%;height:auto;aspect-ratio:1/1.05;object-fit:contain;filter:drop-shadow(0 10px 8px #172e3717);transition:transform .18s ease-out;user-select:none}
-#tr-systems .mascot-button:hover img{transform:translateY(-3px) rotate(-2deg)}
-#tr-systems .mascot-button:active img{transform:translateY(2px) scale(.98)}
-#tr-systems .mascot-button span{margin-top:-4px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#91a8ad}
-#tr-systems .mascot-scene[data-reached="true"] .mascot-dialogue{border-color:#9e8837;background:#fff7d8}
-#tr-systems .mascot-scene[data-reached="true"] .mascot-dialogue:after{background:#fff7d8;border-color:#9e8837}
 #tr-systems .lineage-in-case{max-width:445px;margin-top:15px!important}
-@media(max-width:690px){#tr-systems .mascot-scene{display:grid;grid-template-columns:1.1fr 1fr;align-items:center;gap:8px;padding:2px 0 8px}#tr-systems .mascot-dialogue{width:100%;max-width:none;margin:0;align-self:center;padding:12px;font-size:14px;min-height:92px}#tr-systems .mascot-dialogue:after{bottom:auto;right:-7px;top:42%;transform:rotate(-45deg)}#tr-systems .mascot-button{width:100%;max-width:230px;justify-self:center}}
-@media(max-width:360px){#tr-systems .mascot-dialogue{font-size:13px;padding:10px}#tr-systems .mascot-button span{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#tr-systems .mascot-button img{transition:none!important}}
 /* Portfolio palette: strong text contrast, two independently tuned themes. */
 #tr-systems{--paper:#fafbfa;--ink:#11272f;--secondary:#435b65;--work-title:#10242d;--work-body:#233944;--line:#c7d4d7;--button-bg:#173d50;--button-ink:#ffffff;--button-hover:#2c6178;--bubble:#ffffff;--bubble-border:#a7bcc5;--bubble-ink:#11272f;--philosophy-ink:#213e3a;--philosophy-title:#142f2b;--link-underline:#688b96}
@@ -146,13 +134,8 @@ html[data-theme="dark"] #tr-systems{color-scheme:dark;--paper:#152129;--mist:#25
 #tr-systems .appearance .mode-dot{width:13px;height:13px;border-radius:50%;background:linear-gradient(90deg,#173d50 50%,#f7f9f9 50%);border:1px solid var(--secondary);flex:none}
 html[data-theme="dark"] #tr-systems .appearance .mode-dot{background:linear-gradient(90deg,#f8faf9 50%,#152129 50%)}
 html[data-theme="dark"] #tr-systems .timeline:before{background:#627d88}
-#tr-systems .mascot-dialogue{background:var(--bubble);color:var(--bubble-ink);border-color:var(--bubble-border);box-shadow:0 5px 18px #0000000a;min-height:78px}
-#tr-systems .mascot-dialogue:after{background:var(--bubble);border-color:var(--bubble-border)}
-#tr-systems .mascot-dialogue .connect-link{color:var(--blue)}
-#tr-systems .mascot-scene[data-reached="true"] .mascot-dialogue{color:#3b301a}
 #tr-systems .mascot-scene[data-reached="true"] .connect-link{color:#214e68}
 #tr-systems .mascot-button{width:min(95%,248px);gap:2px}
-#tr-systems .mascot-button:hover img,#tr-systems .mascot-button:active img{transform:none}
 #tr-systems .hatch-stage{position:relative;display:block;width:100%;aspect-ratio:1/1.04;isolation:isolate}
 #tr-systems .hatch-stage:before{content:"";position:absolute;z-index:-1;bottom:5%;left:20%;width:60%;height:9%;border-radius:50%;background:#1b3e4222;filter:blur(7px)}
 html[data-theme="dark"] #tr-systems .hatch-stage:before{background:#00000055}
@@ -177,8 +160,6 @@ html[data-theme="dark"] #tr-systems .hatch-stage:before{background:#00000055}
 @keyframes tr-shell-fly{0%{opacity:1;transform:translate(0,0) rotate(0)}35%{opacity:1;transform:translate(-47%,-52%) rotate(-32deg)}100%{opacity:0;transform:translate(-82%,25%) rotate(-85deg)}}
 @keyframes tr-shell-settle{0%{opacity:1;transform:translateY(0) rotate(0) scale(1)}65%{opacity:1;transform:translateY(19%) rotate(-7deg) scale(.9)}100%{opacity:1;transform:translateY(17%) rotate(-4deg) scale(.9)}}
 @keyframes tr-mascot-pop{0%{opacity:0;transform:translateY(33%) scale(.35)}34%{opacity:1}70%{transform:translateY(-15%) scale(1.06)}100%{opacity:1;transform:translateY(-7%) scale(1)}}
-@keyframes tr-egg-tap{0%,100%{transform:rotate(0)}35%{transform:rotate(6deg)}70%{transform:rotate(-4deg)}}
-#tr-systems .hatch-stage.tapped .whole-egg{animation:tr-egg-tap .28s ease-in-out}
 #tr-systems .mascot-button span.mascot-caption{margin-top:0}
 @media(max-width:690px){#tr-systems .top{gap:10px}#tr-systems .top nav{gap:12px}#tr-systems .appearance{padding:5px 7px;font-size:11px}#tr-systems .mascot-button{width:100%}#tr-systems .work h3{font-size:19px}}
 @media(prefers-reduced-motion:reduce){#tr-systems .hatch-stage *{animation:none!important;transition:none!important}#tr-systems .hatch-stage[data-hatched="true"] .egg-top{opacity:0}}
@@ -209,7 +190,6 @@ html[data-theme="dark"] #tr-systems{
 #tr-systems .hero-region .appearance{color:#ffffff;background:#223853;border-color:#526781}
 #tr-systems .hero-region .appearance:hover{background:#304964}
 #tr-systems .hero-region .mode-dot{border-color:#b7c8db;background:linear-gradient(90deg,#14243a 50%,#f9fafc 50%)}
-#tr-systems .hero-region .mascot-dialogue .connect-link{color:#244f82}
 #tr-systems .hero-region .hatch-stage:before{background:#00000038}
 #tr-systems .section-head h2,#tr-systems .work h3{color:var(--ink)}
 #tr-systems .work h3{color:var(--work-title)}
@@ -364,3 +344,104 @@ body { margin:0; }
 @media(prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
 
 #tr-systems .cta-arrow { width:8px;height:8px;display:block;transform:translateY(-2px) rotate(45deg);border-right:2px solid currentColor;border-bottom:2px solid currentColor; }
+
+/* The note has its own space so changing the joke never moves the tap target. */
+#tr-systems .note-space {
+  display:grid; place-items:center; width:100%; height:136px;
+  position:relative; z-index:2; pointer-events:none;
+}
+#tr-systems .egg-note {
+  --sheet:#ffec9e; --tilt:-4deg;
+  position:relative; width:min(205px,92%); min-height:90px;
+  display:grid; place-items:center; padding:19px 15px 16px;
+  color:#162c42; text-align:center; text-wrap:balance; overflow-wrap:anywhere;
+  font:italic 600 16px/1.32 'Segoe Print','Bradley Hand','Source Sans 3',sans-serif;
+  background:linear-gradient(135deg,var(--sheet) calc(100% - 13px),transparent 0);
+  filter:drop-shadow(2px 7px 5px #020c1b40); transform:rotate(var(--tilt));
+  transform-origin:50% 0;
+}
+#tr-systems .egg-note::before {
+  content:""; position:absolute; width:36%; height:18px; top:-9px; left:32%;
+  transform:rotate(3deg); background:#fff5dca8; border-inline:1px dashed #eae3d4aa;
+}
+#tr-systems .egg-note::after {
+  content:""; position:absolute; right:0; bottom:0; width:19px; height:19px;
+  background:linear-gradient(135deg,#17233630,#fff8 49%,transparent 50%);
+}
+#tr-systems .egg-note[data-paper="mint"] { --sheet:#bcf0db; --tilt:3deg }
+#tr-systems .egg-note[data-paper="pink"] { --sheet:#ffc8d8; --tilt:-3deg }
+#tr-systems .egg-note[data-paper="sky"] { --sheet:#bddffd; --tilt:4deg }
+#tr-systems .egg-note[data-paper="peach"] { --sheet:#ffd5ae; --tilt:2deg }
+#tr-systems .egg-note.arriving { animation:tr-stick .38s ease-out both }
+#tr-systems .egg-note.leaving { opacity:0; animation:tr-peel .4s ease-in both }
+@keyframes tr-stick {
+  from { opacity:0; transform:translateY(24px) rotate(-10deg) scale(.78) }
+  56% { opacity:1; transform:translateY(-3px) rotate(calc(var(--tilt) + 4deg)) scale(1.04) }
+  to { transform:rotate(var(--tilt)) }
+}
+@keyframes tr-peel {
+  from { opacity:1; transform:rotate(var(--tilt)) }
+  to { opacity:0; transform:translate(18px,22px) rotate(14deg) scale(.93) }
+}
+#tr-systems .egg-face { position:absolute; top:32%; left:34%; width:32%; height:10%; color:#303043 }
+#tr-systems .egg-face::before,#tr-systems .egg-face::after {
+  content:""; position:absolute; width:15%; height:52%; background:currentColor; border-radius:50%;
+  animation:tr-blink 4.8s infinite;
+}
+#tr-systems .egg-face::before { left:0 }
+#tr-systems .egg-face::after { right:0 }
+#tr-systems .egg-face i {
+  position:absolute; left:35%; bottom:6%; width:30%; height:40%;
+  border:2px solid; border-top:none; border-radius:0 0 30px 30px;
+}
+#tr-systems .mascot-button { cursor:pointer; touch-action:manipulation }
+#tr-systems .mascot-button .mascot-caption { font-size:14px; color:#fff2c7 }
+#tr-systems .mascot-button:hover .mascot-caption { text-decoration:underline; text-underline-offset:4px }
+#tr-systems .hatch-stage[data-step="0"] .whole-egg { animation:tr-wiggle 5s 1s infinite }
+#tr-systems .hatch-stage.tapped[data-hatched="false"] .whole-egg,
+#tr-systems .hatch-stage.tapped[data-hatched="true"] { animation:tr-hop .46s ease-out }
+#tr-systems .confetti { position:absolute; left:49%; top:46%; z-index:6; width:6px; height:10px; pointer-events:none }
+#tr-systems .confetti:nth-child(3n) { height:6px; border-radius:50% }
+@keyframes tr-blink { 0%,93%,100% {transform:scaleY(1)} 96% {transform:scaleY(.07)} }
+@keyframes tr-wiggle {
+  0%,18%,100% { transform:rotate(0) }
+  4%,12% { transform:rotate(-5deg) }
+  8%,15% { transform:rotate(4deg) }
+}
+@keyframes tr-hop {
+  12% {transform:translateY(4%) scale(1.08,.91)}
+  37% {transform:translateY(-9%) rotate(-10deg) scale(.96,1.06)}
+  65% {transform:translateY(1%) rotate(7deg) scale(1.03,.97)}
+  83% {transform:rotate(-3deg)}
+}
+#tr-systems .egg-actions {
+  display:flex; align-items:center; justify-content:center; gap:clamp(9px,1.6vw,18px);
+  min-height:44px; font-size:13px; font-weight:600; color:#c8d6e9;
+}
+#tr-systems .egg-actions button,#tr-systems .egg-actions a {
+  cursor:pointer; padding:10px 0; border:none; background:none; font:inherit; color:inherit;
+}
+#tr-systems .egg-actions a { color:#ffdf91 }
+#tr-systems .egg-actions :is(a,button):hover { color:white; text-decoration:underline; text-underline-offset:4px }
+#tr-systems #egg-sound { display:inline-flex; align-items:center; gap:5px }
+#tr-systems #egg-sound[aria-pressed="true"] { color:#a9f5dd }
+#tr-systems .speaker { position:relative; width:14px; height:16px }
+#tr-systems .speaker::before { content:"♫"; position:absolute; inset:0; font:15px/16px sans-serif }
+#tr-systems [aria-pressed="false"] .speaker::after {
+  content:""; position:absolute; width:1.5px; height:17px; background:currentColor;
+  left:6px; top:0; transform:rotate(-45deg); box-shadow:1px 0 #152741;
+}
+@media(max-width:690px) {
+  #tr-systems .mascot-scene {
+    display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
+    max-width:440px; width:100%; justify-self:center; justify-items:center;
+  }
+  #tr-systems .note-space { height:176px }
+  #tr-systems .egg-note { font-size:clamp(13px,3.8vw,16px); padding:17px 10px; width:94% }
+  #tr-systems .mascot-button { width:100%; max-width:190px }
+  #tr-systems .egg-actions { grid-column:1/-1; gap:18px }
+}
+@media(prefers-reduced-motion:reduce) {
+  #tr-systems .mascot-scene * { animation:none!important }
+  #tr-systems .mascot-button:hover .whole-egg { transform:none }
+}

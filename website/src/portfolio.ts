@@ -62,22 +62,113 @@ const jokes = [
   'Either you’re procrastinating, or we should probably connect.',
   'Still here? I think this is a strong signal. Let’s talk.',
 ];
+const note = byId('tr-note');
+const replay = byId<HTMLButtonElement>('egg-replay');
+const sound = byId<HTMLButtonElement>('egg-sound');
+const soundLabel = byId('sound-label');
+const tapAudio = byId<HTMLAudioElement>('tap-audio');
+const hatchAudio = byId<HTMLAudioElement>('hatch-audio');
+const papers = ['mint', 'pink', 'sky', 'lemon', 'peach'];
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let clicks = 0;
+let hideTimer: number | undefined;
+let soundEnabled = false;
+
+function silence() {
+  tapAudio.pause();
+  hatchAudio.pause();
+}
+function playCue(reveal: boolean) {
+  if (!soundEnabled) return;
+  silence();
+  const cue = reveal ? hatchAudio : tapAudio;
+  cue.currentTime = 0;
+  cue.volume = reveal ? 0.52 : 0.36;
+  cue.preservesPitch = false;
+  cue.playbackRate = reveal ? 1 : [0.85, 0.97, 1.1, 1.24][Math.max(0, clicks - 1) % 4];
+  void cue.play().catch(() => { /* Keep the visual interaction available without audio. */ });
+}
+sound.addEventListener('click', () => {
+  soundEnabled = !soundEnabled;
+  sound.setAttribute('aria-pressed', String(soundEnabled));
+  soundLabel.textContent = soundEnabled ? 'Sound on' : 'Sound off';
+  if (soundEnabled) {
+    hatchAudio.load();
+    playCue(false);
+  } else silence();
+});
+
+function showNote(message: string, paper: string, temporary = true) {
+  window.clearTimeout(hideTimer);
+  note.classList.remove('arriving', 'leaving');
+  note.dataset.paper = paper;
+  joke.textContent = message;
+  void note.offsetWidth;
+  note.classList.add('arriving');
+  if (temporary) {
+    hideTimer = window.setTimeout(() => {
+      note.classList.remove('arriving');
+      note.classList.add('leaving');
+    }, 4500);
+  }
+}
+
+function celebrate() {
+  if (motion.matches) return;
+  const colors = ['#ffdc88', '#95ead4', '#ffb2a2', '#adcfff', '#fff3cc'];
+  for (let i = 0; i < 22; i++) {
+    const piece = document.createElement('i');
+    piece.className = 'confetti';
+    piece.style.backgroundColor = colors[i % colors.length];
+    const side = i % 2 ? 1 : -1;
+    const x = side * hatch.clientWidth * (0.30 + ((i * 7) % 13) / 50);
+    const y = -hatch.clientHeight * (0.12 + ((i * 17) % 19) / 40);
+    hatch.append(piece);
+    const flight = piece.animate([
+      { transform: 'translate(0,0) scale(.4)', opacity: 0 },
+      { opacity: 1, offset: .1 },
+      { transform: 'translate(' + x * .74 + 'px,' + y + 'px) rotate(' + side * 180 + 'deg)', opacity: 1, offset: .44 },
+      { transform: 'translate(' + x + 'px,' + hatch.clientHeight * .45 + 'px) rotate(' + side * 450 + 'deg)', opacity: 0 },
+    ], { duration: 760 + (i % 6) * 70, delay: (i % 5) * 24, easing: 'ease-out', fill: 'both' });
+    flight.onfinish = () => piece.remove();
+  }
+}
+
 mascot.addEventListener('click', () => {
   clicks++;
-  const index = clicks <= 4 ? clicks - 1 : 4 + (clicks - 5) % 3;
-  joke.textContent = jokes[index];
-  caption.textContent = clicks >= 5 ? 'You hatched the data mascot' : 'Tap again';
-  connect.hidden = clicks < 5;
-  scene.dataset.reached = String(clicks >= 5);
+  const index = clicks <= 4 ? clicks - 1 : 4 + (clicks - 5) % (jokes.length - 4);
+  showNote(jokes[index], papers[(clicks - 1) % papers.length]);
+  playCue(clicks === 5);
   hatch.dataset.step = String(Math.min(clicks, 5));
-  if (clicks >= 5) {
+  if (clicks === 5) {
+    hatch.classList.remove('tapped');
     hatch.dataset.hatched = 'true';
-    mascot.setAttribute('aria-label', 'Ask the data mascot another question');
+    scene.dataset.reached = 'true';
+    connect.hidden = replay.hidden = false;
+    caption.textContent = 'One more joke?';
+    mascot.setAttribute('aria-label', 'Tell me another data joke');
+    celebrate();
   } else {
-    mascot.setAttribute('aria-label', 'Tap the cracking egg for another joke');
     hatch.classList.remove('tapped');
     void hatch.offsetWidth;
     hatch.classList.add('tapped');
+    if (clicks < 5) {
+      caption.textContent = clicks === 4 ? 'One more tap…' : 'Tap again';
+      mascot.setAttribute('aria-label', 'Tap the cracking egg for another joke');
+    }
   }
+});
+
+replay.addEventListener('click', () => {
+  silence();
+  clicks = 0;
+  hatch.querySelectorAll('.confetti').forEach(piece => piece.remove());
+  hatch.classList.remove('tapped');
+  hatch.dataset.step = '0';
+  hatch.dataset.hatched = scene.dataset.reached = 'false';
+  connect.hidden = replay.hidden = true;
+  caption.textContent = 'Tap the egg';
+  mascot.setAttribute('aria-label', 'Tap the egg for a data joke');
+  showNote('Psst… something’s in here.', 'lemon', false);
+  mascot.focus({ preventScroll: true });
 });

@@ -29,18 +29,26 @@
           <div class="hero-links"><a class="primary" href="#tr-selected">Explore my work <span class="cta-arrow" aria-hidden="true"></span></a><a class="plainlink" href="https://www.linkedin.com/in/tarifur/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a class="plainlink" href="https://github.com/tarifur904" target="_blank" rel="noopener noreferrer">GitHub</a><a class="plainlink" href="/tarifur-rahman-resume.pdf" target="_blank" rel="noopener noreferrer">Résumé (PDF)</a></div>
         </div>
         <div class="mascot-scene" id="tr-mascot-scene" aria-label="Data joke character">
-          <div class="mascot-dialogue" id="tr-mascot-dialogue" aria-live="polite">
-            <p id="tr-mascot-joke">Psst… something’s in here. Give the egg a tap.</p>
-            <a class="connect-link" id="tr-mascot-connect" href="https://www.linkedin.com/in/tarifur/" target="_blank" rel="noopener noreferrer" hidden>Let's connect</a>
+          <div class="note-space">
+            <div class="egg-note" id="tr-note" data-paper="lemon">
+              <p id="tr-mascot-joke" aria-live="polite" aria-atomic="true">Psst… something’s in here.</p>
+            </div>
           </div>
           <button class="mascot-button" id="tr-mascot-trigger" type="button" aria-label="Tap the egg for a data joke">
             <span class="hatch-stage" id="tr-hatch-stage" data-step="0" data-hatched="false" aria-hidden="true">
-              <span class="egg-piece whole-egg"><span class="crack one"></span><span class="crack two"></span><span class="crack three"></span><span class="crack four"></span></span>
+              <span class="egg-piece whole-egg"><span class="egg-face"><i></i></span><span class="crack one"></span><span class="crack two"></span><span class="crack three"></span><span class="crack four"></span></span>
               <img class="mascot-pop" src="/data-mascot.webp" alt="" width="296" height="312" decoding="async">
               <span class="egg-piece egg-top"></span><span class="egg-piece egg-bottom"></span>
             </span>
             <span class="mascot-caption" id="tr-mascot-caption">Tap the egg</span>
           </button>
+          <div class="egg-actions">
+            <button type="button" id="egg-sound" aria-label="Egg sound" aria-pressed="false"><span class="speaker" aria-hidden="true"></span><span id="sound-label">Sound off</span></button>
+            <a id="tr-mascot-connect" href="https://www.linkedin.com/in/tarifur/" target="_blank" rel="noopener noreferrer" hidden>Let’s connect</a>
+            <button type="button" id="egg-replay" hidden>Replay</button>
+          </div>
+          <audio id="tap-audio" preload="none" src="/tap.mp3"></audio>
+          <audio id="hatch-audio" preload="none" src="/hatch.mp3"></audio>
         </div>
 
       </section>
