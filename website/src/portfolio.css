@@ -515,7 +515,7 @@ html[data-theme="dark"] #tr-systems .talk-region{--button-bg:#e7c17d;--button-in
   12%{opacity:1;transform:var(--pos) translate(4px,-6px) rotate(3deg)}
   100%{opacity:0;transform:var(--pos) translate(var(--fall-x,30px),300px) rotate(var(--fall-r,30deg))}
 }
-#tr-connect .connect-foot{margin:14px 0 0;font-size:13px;color:var(--secondary)}
+#tr-connect .connect-foot{margin:14px auto 0;max-width:none;font-size:13px;color:var(--secondary)}
 @media(prefers-reduced-motion:reduce){
   #tr-systems .egg-note.stacked{animation:none;transition:none}
   #tr-systems .egg-note.stacked.dropping{animation:none;opacity:0;transition:opacity .3s}
@@ -962,4 +962,9 @@ html[data-theme="dark"] #tr-systems .tools-row .bi-stack li{background:#4d402e;b
   #tr-systems .hero-links .primary,#tr-systems .hero-links .secondary-btn{padding-left:10px;padding-right:10px}
   #tr-systems .lab-actions{column-gap:6px}
   #tr-systems .lab-actions .lab-btn{padding-left:10px;padding-right:10px}
+}
+@media(min-width:761px){
+  #tr-systems .lab-detail:not(.lab-detail--flow){grid-template-columns:minmax(0,1fr) minmax(0,330px);align-items:stretch}
+  #tr-systems .lab-detail:not(.lab-detail--flow) .lab-detail-shots{max-width:330px}
+  #tr-systems .lab-detail-copy{display:flex;flex-direction:column;justify-content:space-between}
 }
