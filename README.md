@@ -26,7 +26,7 @@ Netlify builds every push to `main` (root `netlify.toml`: base directory `websit
 - `website/src/portfolio.css`: responsive design and light/dark themes.
 - `website/src/portfolio.ts`: theme preference, the egg and chick, the hero constellation, lineage diagrams and the Analytics Lab.
 - `website/public/fonts/`: the three web fonts (subset WOFF2 files).
-- `website/public/lab/`: Analytics Lab screenshots and the retail analysis report.
+- `website/public/lab/`: Analytics Lab screenshots.
 - `website/public/og-image.png`: the link-preview image.
 
 Analytics Lab projects: [retail-fx](https://github.com/tarifur904/retail-fx) ([live dashboard](https://tarifur-retail-fx.streamlit.app/)) and [analytics-engineering-portfolio](https://github.com/tarifur904/analytics-engineering-portfolio) ([dbt docs](https://tarifur904.github.io/analytics-engineering-portfolio/)).
