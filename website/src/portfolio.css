@@ -417,23 +417,6 @@ body { margin:0; }
   65% {transform:translateY(1%) rotate(7deg) scale(1.03,.97)}
   83% {transform:rotate(-3deg)}
 }
-#tr-systems .egg-actions {
-  display:flex; align-items:center; justify-content:center; gap:clamp(9px,1.6vw,18px);
-  min-height:44px; font-size:13px; font-weight:600; color:#c8d6e9;
-}
-#tr-systems .egg-actions button,#tr-systems .egg-actions a {
-  cursor:pointer; padding:10px 0; border:none; background:none; font:inherit; color:inherit;
-}
-#tr-systems .egg-actions a { color:#ffdf91 }
-#tr-systems .egg-actions :is(a,button):hover { color:white; text-decoration:underline; text-underline-offset:4px }
-#tr-systems #egg-sound { display:inline-flex; align-items:center; gap:5px }
-#tr-systems #egg-sound[aria-pressed="true"] { color:#a9f5dd }
-#tr-systems .speaker { position:relative; width:14px; height:16px }
-#tr-systems .speaker::before { content:"♫"; position:absolute; inset:0; font:15px/16px sans-serif }
-#tr-systems [aria-pressed="false"] .speaker::after {
-  content:""; position:absolute; width:1.5px; height:17px; background:currentColor;
-  left:6px; top:0; transform:rotate(-45deg); box-shadow:1px 0 #152741;
-}
 @media(max-width:690px) {
   #tr-systems .mascot-scene {
     display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,1fr);
@@ -442,7 +425,6 @@ body { margin:0; }
   #tr-systems .note-space { height:176px }
   #tr-systems .egg-note { font-size:clamp(13px,3.8vw,16px); padding:17px 10px; width:94% }
   #tr-systems .mascot-button { width:100%; max-width:190px }
-  #tr-systems .egg-actions { grid-column:1/-1; gap:18px }
 }
 @media(prefers-reduced-motion:reduce) {
   #tr-systems .mascot-scene * { animation:none!important }
@@ -490,7 +472,7 @@ html[data-theme="dark"] #tr-systems #tr-connect{--paper:#14243a;--ink:#ffffff;--
 html[data-theme="dark"] #tr-systems .talk-region{--button-bg:#e7c17d;--button-ink:#14243a;--button-hover:#f3d99f;--link-underline:#a4b3c4}
 #tr-systems .talk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:20px 40px;align-items:center;scroll-margin-top:12px}
 #tr-systems .talk h2{font-size:clamp(28px,3.6vw,38px);margin-bottom:10px}
-#tr-systems .talk-copy p{max-width:52ch;color:var(--secondary);font-size:16px;line-height:1.55}
+#tr-systems .talk-copy p{max-width:none;color:var(--secondary);font-size:16px;line-height:1.55}
 #tr-systems .talk-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-weight:700;font-size:15px}
 #tr-systems .talk-actions .primary{padding:12px 18px}
 @media(max-width:690px){#tr-systems .talk{grid-template-columns:1fr}#tr-systems .availability{font-size:12.5px}}
@@ -513,7 +495,6 @@ html[data-theme="dark"] #tr-systems .talk-region{--button-bg:#e7c17d;--button-in
 /* tap anywhere, stacked falling notes, no controls */
 #tr-systems .hero-play{cursor:pointer;-webkit-user-select:none;user-select:none}
 #tr-systems .hero-play a,#tr-systems .hero-play button{cursor:pointer}
-#tr-systems .egg-actions{display:none}
 #tr-systems #tr-note{position:absolute!important;width:1px!important;height:1px!important;min-height:0!important;padding:0!important;overflow:hidden;clip-path:inset(50%);filter:none;animation:none!important;background:none}
 #tr-systems .note-space{overflow:visible}
 #tr-systems .egg-note.stacked{
@@ -737,7 +718,7 @@ html[data-theme="dark"] #tr-systems .tools-row .bi-stack li{background:#4d402e;b
 #tr-systems .lab-shot-main{grid-column:1/-1}
 #tr-systems .lab-shot-main img{aspect-ratio:16/8.5}
 #tr-systems .lab-shot-side{display:contents}
-#tr-systems .lab-detail{align-items:center}
+#tr-systems .lab-detail{align-items:start}
 @media(max-width:760px){#tr-systems .lab-detail-shots{justify-self:stretch;max-width:none}}
 
 #tr-systems .lab-detail-shots{max-width:400px;gap:6px}
@@ -962,4 +943,23 @@ html[data-theme="dark"] #tr-systems .tools-row .bi-stack li{background:#4d402e;b
 @media(max-width:690px){
   #tr-systems .talk-actions{display:grid;grid-template-columns:1fr}
   #tr-systems .email-chip{display:flex}
+}
+
+/* Phones: GitHub shows as an icon so it stays on the same row as the buttons */
+#tr-systems .gh-icon{display:none;width:24px;height:24px}
+@media(max-width:560px){
+  #tr-systems .gh-link .gh-icon{display:block}
+  #tr-systems .gh-link .gh-text{display:none}
+  #tr-systems .gh-link{display:inline-flex;align-items:center;justify-content:center;min-width:40px;min-height:40px;padding:0;text-decoration:none}
+  #tr-systems .hero-links{column-gap:8px}
+  #tr-systems .hero-links .primary,#tr-systems .hero-links .secondary-btn{padding-left:12px;padding-right:12px;gap:6px}
+  #tr-systems .hero-links .cta-arrow{display:none}
+  #tr-systems .lab-actions{column-gap:8px}
+  #tr-systems .lab-actions .lab-btn{padding-left:13px;padding-right:13px}
+}
+@media(max-width:380px){
+  #tr-systems .hero-links{font-size:13px}
+  #tr-systems .hero-links .primary,#tr-systems .hero-links .secondary-btn{padding-left:10px;padding-right:10px}
+  #tr-systems .lab-actions{column-gap:6px}
+  #tr-systems .lab-actions .lab-btn{padding-left:10px;padding-right:10px}
 }

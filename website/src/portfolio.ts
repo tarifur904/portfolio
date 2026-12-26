@@ -31,7 +31,6 @@ const mascot = byId<HTMLButtonElement>('tr-mascot-trigger');
 const hatch = byId('tr-hatch-stage');
 const scene = byId('tr-mascot-scene');
 const joke = byId('tr-mascot-joke');
-const connect = byId<HTMLAnchorElement>('tr-mascot-connect');
 const caption = byId('tr-mascot-caption');
 const jokes = [
   'Make the numbers agree|One definition per KPI, so every team gets the same answer.',
@@ -46,39 +45,10 @@ const jokes = [
   'Hire me for this|Open to data roles.',
 ];
 const note = byId('tr-note');
-const replay = byId<HTMLButtonElement>('egg-replay');
-const sound = byId<HTMLButtonElement>('egg-sound');
-const soundLabel = byId('sound-label');
-const tapAudio = byId<HTMLAudioElement>('tap-audio');
-const hatchAudio = byId<HTMLAudioElement>('hatch-audio');
 const papers = ['mint', 'pink', 'sky', 'lemon', 'peach'];
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 let clicks = 0;
-let soundEnabled = false;
 
-function silence() {
-  tapAudio.pause();
-  hatchAudio.pause();
-}
-function playCue(reveal: boolean) {
-  if (!soundEnabled) return;
-  silence();
-  const cue = reveal ? hatchAudio : tapAudio;
-  cue.currentTime = 0;
-  cue.volume = reveal ? 0.52 : 0.36;
-  cue.preservesPitch = false;
-  cue.playbackRate = reveal ? 1 : [0.85, 0.97, 1.1, 1.24][Math.max(0, clicks - 1) % 4];
-  void cue.play().catch(() => { /* Keep the visual interaction available without audio. */ });
-}
-sound.addEventListener('click', () => {
-  soundEnabled = !soundEnabled;
-  sound.setAttribute('aria-pressed', String(soundEnabled));
-  soundLabel.textContent = soundEnabled ? 'Sound on' : 'Sound off';
-  if (soundEnabled) {
-    hatchAudio.load();
-    playCue(false);
-  } else silence();
-});
 
 // Each tap adds a sticky note to a stack; each one hangs around, then falls off on its own.
 const noteStack = must(note.parentElement, 'note stack');
@@ -164,14 +134,12 @@ mascot.addEventListener('click', () => {
   clicks++;
   const index = clicks <= 4 ? clicks - 1 : 4 + (clicks - 5) % (jokes.length - 4);
   showNote(jokes[index], papers[(clicks - 1) % papers.length]);
-  playCue(clicks === 5);
   hatch.dataset.step = String(Math.min(clicks, 5));
   if (clicks === 5) {
     hatch.classList.remove('tapped');
     hatch.dataset.hatched = 'true';
     dance('wiggle');
     scene.dataset.reached = 'true';
-    connect.hidden = replay.hidden = false;
     caption.textContent = 'Keep tapping';
     mascot.setAttribute('aria-label', 'Show another thing I can do');
     celebrate();
@@ -187,20 +155,6 @@ mascot.addEventListener('click', () => {
   }
 });
 
-replay.addEventListener('click', () => {
-  silence();
-  clicks = 0;
-  hatch.querySelectorAll('.confetti').forEach(piece => piece.remove());
-  hatch.classList.remove('tapped');
-  hatch.dataset.step = '0';
-  hatch.dataset.hatched = scene.dataset.reached = 'false';
-  dance('rest');
-  connect.hidden = replay.hidden = true;
-  caption.textContent = 'Tap the egg';
-  mascot.setAttribute('aria-label', 'Tap the egg for a data joke');
-  showNote('Psst… something’s in here.', 'lemon', false);
-  mascot.focus({ preventScroll: true });
-});
 
 /* ===== The popup: after the 5th tap, again after the 15th and 30th, each time with a new line ===== */
 const POPUPS = [
@@ -520,7 +474,8 @@ showNote('Psst… something’s in here.', 'lemon', false);
 document.querySelectorAll<HTMLButtonElement>('#tr-systems .copy-email').forEach(btn => {
   btn.addEventListener('click', () => {
     const value = btn.dataset.copy || '';
-    const done = () => { btn.textContent = 'Copied'; window.setTimeout(() => { btn.textContent = 'Copy'; }, 1600); };
+    const reset = () => window.setTimeout(() => { btn.textContent = 'Copy'; }, 1600);
+    const done = () => { btn.textContent = 'Copied'; reset(); };
     const fallback = () => {
       const target = btn.parentElement?.querySelector('.email-text');
       const sel = window.getSelection();
@@ -528,6 +483,7 @@ document.querySelectorAll<HTMLButtonElement>('#tr-systems .copy-email').forEach(
       const range = document.createRange(); range.selectNodeContents(target);
       sel.removeAllRanges(); sel.addRange(range);
       btn.textContent = 'Selected';
+      reset();
     };
     try { navigator.clipboard.writeText(value).then(done, fallback); } catch { fallback(); }
   });
