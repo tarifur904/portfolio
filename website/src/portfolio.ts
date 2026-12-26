@@ -43,7 +43,7 @@ const jokes = [
   'Automate the reporting|Scheduled, tested datasets instead of manual weekly prep.',
   'Speed up the team with AI|Reusable Claude Code and MCP workflows, with human review built in.',
   'Lead the roadmap|Prioritize, coordinate delivery and mentor engineers through code review.',
-  'Hire me for this|Open to data roles, from BI to engineering.',
+  'Hire me for this|Open to data roles.',
 ];
 const note = byId('tr-note');
 const replay = byId<HTMLButtonElement>('egg-replay');
